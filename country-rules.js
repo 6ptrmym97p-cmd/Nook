@@ -1,5 +1,5 @@
 /* Camping rules per country, with sources. Rules with a "key" use the translated catalogue;
-   others carry English and Dutch text. Checked against the linked sources in November 2026. */
+   others carry English and Dutch text. Checked against the linked sources in November and December 2026. */
 window.NOOK_COUNTRY_RULES = {
  "checked": "2026-11",
  "countries": {
@@ -673,6 +673,294 @@ window.NOOK_COUNTRY_RULES = {
     "en": "Campfires are usually prohibited. Mountain huts are an option on longer hikes.",
     "nl": "Kampvuren zijn meestal verboden. Op langere tochten zijn berghutten een optie."
    }
+  },
+  "AL": {
+   "status": "allowed",
+   "rule": {
+    "en": "Camping is allowed in national parks and along the coast, except where an area bans it.",
+    "nl": "Kamperen mag in nationale parken en langs de kust, behalve waar een gebied het verbiedt."
+   },
+   "text": {
+    "en": "Before you pitch in a protected area, check with the National Agency for Protected Areas or the local municipality.",
+    "nl": "Check in een beschermd gebied vooraf bij het nationale agentschap voor beschermde gebieden of bij de gemeente."
+   },
+   "sources": [
+    {
+     "name": "Albanian National Tourism Agency",
+     "url": "https://akt.gov.al/en/aventura/kamping/"
+    }
+   ]
+  },
+  "BA": {
+   "status": "local",
+   "rule": {
+    "en": "Landmines still lie in some areas: camp only at campsites or on ground you know is safe, never off marked paths.",
+    "nl": "In sommige gebieden liggen nog landmijnen: kampeer alleen op campings of op grond waarvan je weet dat die veilig is, nooit buiten gemarkeerde paden."
+   },
+   "text": {
+    "en": "Suspected minefields are usually marked: respect every sign and stay out of abandoned buildings. The BH Mine Action Centre publishes an app with suspected areas.",
+    "nl": "Verdachte mijnenvelden zijn meestal gemarkeerd: respecteer elk bord en blijf uit verlaten gebouwen. Het BH Mine Action Centre heeft een app met verdachte gebieden."
+   },
+   "sources": [
+    {
+     "name": "Belgian travel advice",
+     "url": "https://diplomatie.belgium.be/nl/landen/bosnie-en-herzegovina/reizen-naar-bosnie-en-herzegovina-reisadvies/algemene-veiligheid-bosnie-en-herzegovina"
+    },
+    {
+     "name": "BHMAC mine app (ReliefWeb)",
+     "url": "https://reliefweb.int/report/bosnia-and-herzegovina/there-s-app"
+    }
+   ]
+  },
+  "CY": {
+   "status": "designated",
+   "rule": {
+    "en": "In state forests, camp only at the official camping sites.",
+    "nl": "In staatsbossen kampeer je alleen op de officiële kampeerplaatsen."
+   },
+   "text": {
+    "en": "Camping elsewhere in a state forest can bring a fine of up to €5,000. Fires are banned in and within 2 km of state forests, except at designated spots.",
+    "nl": "Elders kamperen in een staatsbos kan een boete tot € 5.000 opleveren. Vuur is verboden in en tot 2 km rond staatsbossen, behalve op aangewezen plekken."
+   },
+   "sources": [
+    {
+     "name": "Cyprus Mail: Forestry Department",
+     "url": "https://cyprus-mail.com/2025/08/11/wild-camping-in-state-forests-is-illegal-forestry-department-says"
+    }
+   ]
+  },
+  "GR": {
+   "status": "prohibited",
+   "rule": {
+    "en": "Camping outside licensed campsites is not allowed.",
+    "nl": "Kamperen buiten erkende campings is niet toegestaan."
+   },
+   "text": {
+    "en": "The fine is €300 per person, tent or vehicle. Beaches, forests and archaeological sites are strictly off limits.",
+    "nl": "De boete is € 300 per persoon, tent of voertuig. Stranden, bossen en archeologische plaatsen zijn streng verboden terrein."
+   },
+   "sources": [
+    {
+     "name": "Eurocampings (ACSI)",
+     "url": "https://www.eurocampings.co.uk/greece/"
+    },
+    {
+     "name": "Greek Reporter",
+     "url": "https://greekreporter.com/2026/06/04/greece-free-camping-fines/"
+    }
+   ]
+  },
+  "HU": {
+   "status": "allowed",
+   "rule": {
+    "en": "In forests you may pitch a tent for up to 24 hours; longer needs the forest manager's consent.",
+    "nl": "In bossen mag je maximaal 24 uur een tent opzetten; langer vraagt toestemming van de bosbeheerder."
+   },
+   "text": {
+    "en": "This comes from the Forest Act and covers forests only: fields and other private land need the owner's permission. In national parks and nature reserves, camp only at designated sites or with permission from the park directorate. Light fires only at designated fire spots.",
+    "nl": "Dit staat in de boswet en geldt alleen voor bossen: voor akkers en ander privéterrein heb je toestemming van de eigenaar nodig. In nationale parken en natuurreservaten kampeer je alleen op aangewezen plekken of met toestemming van de parkdirectie. Maak alleen vuur op aangewezen vuurplaatsen."
+   },
+   "sources": [
+    {
+     "name": "Hungarian Forest Act",
+     "url": "https://njt.jog.gov.hu/jogszabaly/2009-37-00-00"
+    },
+    {
+     "name": "Pénzcentrum",
+     "url": "https://www.penzcentrum.hu/hellovidek/20230726/brutalis-birsagot-kaphat-ezert-rengeteg-magyar-ez-tilos-ha-turazni-mesz-1167576"
+    }
+   ]
+  },
+  "KG": {
+   "status": "allowed",
+   "rule": {
+    "en": "Wild camping is generally tolerated in remote areas.",
+    "nl": "Wildkamperen wordt in afgelegen gebieden over het algemeen gedoogd."
+   },
+   "text": {
+    "en": "Stay off private land and ask permission where needed, for example near herders on summer pastures. State nature reserves are stricter than nature parks: check with the reserve before you camp.",
+    "nl": "Blijf van privéterrein af en vraag waar nodig toestemming, bijvoorbeeld bij herders op zomerweides. Staatsnatuurreservaten zijn strenger dan natuurparken: check bij het reservaat voordat je kampeert."
+   },
+   "sources": [
+    {
+     "name": "World Travel Guide",
+     "url": "https://www.worldtravelguide.net/guides/asia/kyrgyzstan/region-hotels/"
+    }
+   ]
+  },
+  "KR": {
+   "status": "designated",
+   "rule": {
+    "en": "In national parks, camp only at designated campsites.",
+    "nl": "In nationale parken alleen op aangewezen campings."
+   },
+   "text": {
+    "en": "Camping elsewhere in a park breaks the Natural Parks Act; fines start at 200,000 won and rise for repeat offences.",
+    "nl": "Elders in een park kamperen is in strijd met de Natural Parks Act; boetes beginnen bij 200.000 won en lopen op bij herhaling."
+   },
+   "sources": [
+    {
+     "name": "Asia Economy: national park fines",
+     "url": "https://www.asiae.co.kr/en/article/2022110120453091809"
+    }
+   ]
+  },
+  "LI": {
+   "status": "designated",
+   "rule": {
+    "en": "Camping in forests is prohibited by law; use a campsite.",
+    "nl": "Kamperen in bossen is wettelijk verboden; ga naar een camping."
+   },
+   "text": {
+    "en": "The Forest Act bans camping and caravans in forests unless the government grants an exception.",
+    "nl": "De boswet verbiedt kamperen en caravans in bossen, tenzij de regering een uitzondering maakt."
+   },
+   "sources": [
+    {
+     "name": "Liechtenstein Forest Act",
+     "url": "https://www.gesetze.li/konso/pdf/1991042000"
+    }
+   ]
+  },
+  "ME": {
+   "status": "prohibited",
+   "rule": {
+    "en": "Camping outside official campsites is not allowed.",
+    "nl": "Kamperen buiten officiële campings is niet toegestaan."
+   },
+   "sources": [
+    {
+     "name": "Eurocampings (ACSI)",
+     "url": "https://www.eurocampings.co.uk/montenegro/"
+    }
+   ]
+  },
+  "MN": {
+   "status": "allowed",
+   "rule": {
+    "en": "You can camp almost anywhere outside protected areas.",
+    "nl": "Je kunt bijna overal kamperen buiten beschermde gebieden."
+   },
+   "text": {
+    "en": "National parks charge an entry fee and some ban camping. Military and border zones are off limits.",
+    "nl": "Nationale parken vragen entreegeld en sommige verbieden kamperen. Militaire gebieden en grenszones zijn verboden terrein."
+   },
+   "sources": [
+    {
+     "name": "World Travel Guide",
+     "url": "https://www.worldtravelguide.net/guides/asia/mongolia/region-hotels"
+    },
+    {
+     "name": "Travellerspoint",
+     "url": "https://guide.travellerspoint.com/Mongolia/"
+    }
+   ]
+  },
+  "MT": {
+   "status": "permission",
+   "rule": {
+    "en": "Camp at a designated site; protected areas need permission from the Environment and Resources Authority.",
+    "nl": "Kampeer op een aangewezen plek; beschermde gebieden vragen toestemming van de Environment and Resources Authority."
+   },
+   "text": {
+    "en": "On Comino, camping is only allowed at the Tal-Ful site unless the authority approves it.",
+    "nl": "Op Comino mag je alleen op de plek Tal-Ful kamperen, tenzij de autoriteit toestemming geeft."
+   },
+   "sources": [
+    {
+     "name": "Environment and Resources Authority",
+     "url": "https://era.org.mt/press-releases/clarifications-about-camping-in-comino/"
+    }
+   ]
+  },
+  "OM": {
+   "status": "allowed",
+   "rule": {
+    "en": "Wild camping on public land is legal; stay off private land.",
+    "nl": "Wildkamperen op openbaar land mag; blijf van privéterrein af."
+   },
+   "text": {
+    "en": "Six nature reserves need a permit for camping. Take all rubbish with you and do not camp in a wadi when rain is possible.",
+    "nl": "Zes natuurreservaten vragen een vergunning om te kamperen. Neem al je afval mee en kampeer niet in een wadi als er regen kan vallen."
+   },
+   "sources": [
+    {
+     "name": "Rough Guides",
+     "url": "https://www.roughguides.com/articles/wild-camping-oman/"
+    },
+    {
+     "name": "Gulf News: nature reserves",
+     "url": "https://gulfnews.com/world/gulf/oman/oman-tightens-environmental-regulations-across-six-nature-reserves-1.500733986"
+    }
+   ]
+  },
+  "TH": {
+   "status": "designated",
+   "rule": {
+    "en": "In national parks, camp only in designated camping areas.",
+    "nl": "In nationale parken alleen op aangewezen kampeerplekken."
+   },
+   "text": {
+    "en": "Book through the Department of National Parks or the park itself. Wildlife sanctuaries have stricter rules than national parks.",
+    "nl": "Reserveer via het Department of National Parks of bij het park zelf. Wildreservaten hebben strengere regels dan nationale parken."
+   },
+   "sources": [
+    {
+     "name": "Thairath",
+     "url": "https://en.thairath.co.th/lifestyle/travel/2951606"
+    }
+   ]
+  },
+  "TR": {
+   "status": "permission",
+   "rule": {
+    "en": "No general right to wild camp. In forests, camp only at licensed sites.",
+    "nl": "Geen algemeen recht op wildkamperen. In bossen alleen op erkende kampeerplaatsen."
+   },
+   "text": {
+    "en": "Many provinces close their forests completely during the fire season, often from June into autumn. Elsewhere, ask the landowner first.",
+    "nl": "Veel provincies sluiten hun bossen in het brandseizoen volledig af, vaak van juni tot in de herfst. Vraag elders eerst de grondeigenaar."
+   },
+   "sources": [
+    {
+     "name": "Daily Sabah",
+     "url": "https://www.dailysabah.com/turkiye/turkiye-tightens-forest-access-as-wildfire-season-approaches/news"
+    }
+   ]
+  },
+  "TW": {
+   "status": "designated",
+   "rule": {
+    "en": "In national parks, camp only at designated campgrounds.",
+    "nl": "In nationale parken alleen op aangewezen kampeerterreinen."
+   },
+   "text": {
+    "en": "Many mountain trails need both a park entry permit and a mountain entry permit; campsites are booked in the same system.",
+    "nl": "Veel bergroutes vragen zowel een parkvergunning als een bergvergunning; kampeerplekken boek je in hetzelfde systeem."
+   },
+   "sources": [
+    {
+     "name": "Taiwan national parks hiking portal",
+     "url": "https://hike.taiwan.gov.tw/en/notice_a4.aspx"
+    }
+   ]
+  },
+  "ZA": {
+   "status": "designated",
+   "rule": {
+    "en": "In national parks, camp only at booked campsites.",
+    "nl": "In nationale parken alleen op geboekte kampeerplaatsen."
+   },
+   "text": {
+    "en": "In parks with dangerous animals you may only leave your vehicle in designated areas. Outside parks, ask the landowner.",
+    "nl": "In parken met gevaarlijke dieren mag je alleen op aangewezen plekken uit je voertuig. Vraag buiten parken de grondeigenaar."
+   },
+   "sources": [
+    {
+     "name": "SANParks",
+     "url": "https://www.sanparks.org/travel/plan/useful-information/rules-regulations"
+    }
+   ]
   }
  },
  "parents": {

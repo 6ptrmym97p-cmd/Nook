@@ -280,9 +280,12 @@ img { max-width: 100%; }
   font-weight: 600;
   white-space: nowrap;
 }
+/* Five levels: allowed (green), depends on region (yellow), only designated sites or
+   with permission (orange), not allowed (red), not researched (grey). */
 .status-good { color: #1d563e; background: #dcebc9; }
-.status-mixed { color: #6b4a20; background: #f4e4bf; }
-.status-strict { color: #7d3527; background: #f1d3c8; }
+.status-mixed { color: #5c4810; background: #f3e6b0; }
+.status-limited { color: #7a3d0c; background: #f8d9bb; }
+.status-strict { color: #87251d; background: #f3c9c2; }
 .status-unknown { color: #4f5a53; background: #eceee9; }
 
 /* Header */
@@ -686,6 +689,8 @@ dialog.sheet::backdrop { background: rgba(5, 20, 14, 0.2); }
     box-shadow: var(--shadow-sheet);
   }
   dialog.sheet { top: auto; }
+  /* Tonight opens at about half height, so the map stays visible above the list. */
+  .candidate-panel { max-height: min(60dvh, 520px); }
 }
 
 @media (min-width: 821px) {
@@ -703,7 +708,8 @@ dialog.sheet::backdrop { background: rgba(5, 20, 14, 0.2); }
   .sheet::before { display: none; }
   .sheet-header { padding-top: 12px; }
   dialog.sheet { position: fixed; top: calc(var(--header-h) + 16px); max-height: calc(100dvh - var(--header-h) - 112px); }
-  dialog.map-sidebar { left: auto; right: 80px; }
+  /* Docked beside the map (not modal): the map stays usable while filters change. */
+  dialog.map-sidebar { left: auto; right: 80px; width: 340px; }
 }
 
 .panel-sheet {
@@ -1086,6 +1092,10 @@ a.list-row:hover .list-title { text-decoration: underline; }
 .country-rule-head { display: flex; align-items: center; gap: 12px; }
 .country-rule-head h2 { flex: 1 1 auto; }
 .country-rule-main { font-size: var(--fs-lead); font-weight: 600; line-height: 1.4; }
+/* "Always" sits right under the country card as a compact strip. */
+#altijd { gap: 4px; padding: 12px 16px; border-radius: var(--radius); background: var(--fill); }
+#altijd > h2 { margin: 0; font-size: var(--fs-body); }
+#altijd .plain-list { line-height: 1.6; font-size: var(--fs-small); }
 .source-link {
   display: inline-flex;
   align-self: flex-start;

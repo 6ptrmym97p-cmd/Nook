@@ -14,10 +14,10 @@
   const STATUS = {
     access: ["Right of access", "status-good"],
     allowed: ["Mostly allowed", "status-good"],
-    designated: ["Designated sites", "status-mixed"],
+    designated: ["Designated sites", "status-limited"],
     local: ["Local rules", "status-mixed"],
     regional: ["Varies by region", "status-mixed"],
-    permission: ["Permission needed", "status-strict"],
+    permission: ["Permission needed", "status-limited"],
     prohibited: ["Not allowed", "status-strict"],
     unknown: ["Not researched yet", "status-unknown"],
   };

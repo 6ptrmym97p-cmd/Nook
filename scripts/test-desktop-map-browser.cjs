@@ -83,5 +83,36 @@ const base = process.env.NOOK_TEST_URL || "http://127.0.0.1:8000/";
       console.log(`PASS: ${deviceScaleFactor}x desktop: ${before.pixels.toLocaleString("en-US")} backing pixels, no pin repaint or point query during dragging, correct paint and mouse hit detection`);
       await context.close();
     }
+
+    // Map settings dock beside the map on desktop instead of covering it.
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, serviceWorkers: "block" });
+    const page = await context.newPage();
+    const errors = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.goto(base, { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => typeof mapDataLoading !== "undefined" && !mapDataLoading);
+    await page.click("#toggle-filters");
+    const docked = await page.evaluate(() => {
+      const sidebar = document.querySelector("#map-sidebar");
+      const box = sidebar.getBoundingClientRect();
+      const free = document.elementFromPoint(box.left / 2, innerHeight / 2);
+      return {
+        open: sidebar.open, modal: sidebar.matches(":modal"), focused: sidebar.contains(document.activeElement),
+        expanded: document.querySelector("#toggle-filters").getAttribute("aria-expanded"),
+        mapUsable: Boolean(free?.closest("#map")), right: innerWidth - box.right,
+      };
+    });
+    assert.deepEqual({ ...docked, right: docked.right > 0 }, { open: true, modal: false, focused: true, expanded: "true", mapUsable: true, right: true }, JSON.stringify(docked));
+    await page.keyboard.press("Escape");
+    assert.equal(await page.evaluate(() => document.querySelector("#map-sidebar").open), false, "Escape closes the docked settings");
+    assert.equal(await page.evaluate(() => document.activeElement?.id), "toggle-filters", "focus returns to the settings button");
+    await page.click("#toggle-filters");
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.waitForFunction(() => !document.querySelector("#map-sidebar").open);
+    await page.click("#toggle-filters");
+    assert.equal(await page.evaluate(() => document.querySelector("#map-sidebar").matches(":modal")), true, "phones keep the modal bottom sheet");
+    assert.deepEqual(errors, []);
+    console.log("PASS: desktop map settings dock beside a usable map, close with Escape and become a modal sheet on phones");
+    await context.close();
   } finally { await browser.close(); }
 })().catch((error) => { console.error(error); process.exitCode = 1; });

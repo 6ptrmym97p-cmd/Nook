@@ -241,6 +241,13 @@ document.querySelector(".map-frame").append(pinAccessibility);
 let accessiblePinKeys = "";
 let mapIsMoving = false;
 
+const desktopPanels = window.matchMedia("(min-width: 821px)");
+// A panel opened in one layout closes when the layout changes, so it never ends up
+// as a docked panel on a phone or a modal sheet on a wide screen.
+desktopPanels.addEventListener?.("change", () => {
+  if (document.querySelector("#map-sidebar").open) setFiltersOpen(false);
+});
+
 function navigateMapTo(latlng, zoom) {
   // Fly animations zoom out, travel, then zoom in and can take several seconds.
   // Keep direct navigation immediate; ordinary gestures retain native zoom.
@@ -248,12 +255,14 @@ function navigateMapTo(latlng, zoom) {
   map.setView(latlng, zoom, { animate: false });
 }
 
+// Bubble size grows with the number of places, so a few huge clusters stand out
+// and small groups stay close to the size of a single pin.
 function clusterVisual(count) {
-  if (count >= 1000) return { size: 62, density: "cluster-density-peak" };
-  if (count >= 250) return { size: 58, density: "cluster-density-high" };
-  if (count >= 50) return { size: 54, density: "cluster-density-medium" };
-  if (count >= 10) return { size: 48, density: "cluster-density-normal" };
-  return { size: 44, density: "cluster-density-low" };
+  if (count >= 1000) return { size: 56, density: "cluster-density-peak" };
+  if (count >= 250) return { size: 50, density: "cluster-density-high" };
+  if (count >= 50) return { size: 44, density: "cluster-density-medium" };
+  if (count >= 10) return { size: 38, density: "cluster-density-normal" };
+  return { size: 34, density: "cluster-density-low" };
 }
 
 function countClusterIcon(className, count, { prefix = "" } = {}) {
@@ -760,7 +769,8 @@ function renderPlace(place) {
     </div>
   `;
   panel.querySelector(".place-photo")?.addEventListener("error", (event) => event.currentTarget.closest(".place-photo-wrap")?.remove());
-  setFiltersOpen(false);
+  // On larger screens the map settings stay docked beside place details.
+  if (!desktopPanels.matches) setFiltersOpen(false);
   openPlacePanel();
   panel.querySelector(".place-body").scrollTop = 0;
   enrichPlacePanel(place, placeDetailSequence);
@@ -880,7 +890,7 @@ function openCandidatePanel() {
   candidatePanelOpen = true;
   const panel = document.querySelector("#candidate-panel");
   renderEmptyPanel();
-  setFiltersOpen(false);
+  if (!desktopPanels.matches) setFiltersOpen(false);
   panel.classList.add("is-open");
   panel.setAttribute("aria-hidden", "false");
   panel.inert = false;
@@ -1014,7 +1024,7 @@ function requestUserLocation({ openCandidates = false, focusMap = true } = {}) {
 function setFiltersOpen(open) {
   const sidebar = document.querySelector("#map-sidebar");
   const toggle = document.querySelector("#toggle-filters");
-  if (open) {
+  if (open && !desktopPanels.matches) {
     closeCandidatePanel();
     renderEmptyPanel();
   }
@@ -1022,8 +1032,11 @@ function setFiltersOpen(open) {
   sidebar.setAttribute("aria-hidden", String(!open));
   toggle.setAttribute("aria-expanded", String(open));
   if (open && !sidebar.open) {
-    sidebar.showModal();
-    // showModal focuses the first button (Reset), which draws a focus ring on phones.
+    // Phones get a modal bottom sheet. Larger screens dock the settings beside
+    // the map, which stays usable, so filter changes show up right away.
+    if (desktopPanels.matches) sidebar.show();
+    else sidebar.showModal();
+    // Opening focuses the first button (Reset), which draws a focus ring on phones.
     sidebar.focus({ preventScroll: true });
   }
   if (!open && sidebar.open) sidebar.close();
@@ -1301,6 +1314,7 @@ function applyMapSources(data) {
     const marker = L.nookPin([feature.lat, feature.lng], {
       renderer: pinRenderer,
       radius: cluster ? clusterVisual(feature.count).size / 2 : 16,
+      pinFontSize: cluster && feature.count >= 250 ? 13 : 12,
       fillColor: cluster ? "#123127" : host ? ({ vodf: "#3978b0", wtmg: "#cb5e8b", nitetent: "#7c6894" }[feature.kind] || colors.host) : colors[feature.type],
       pinLabel: cluster ? compactCount(feature.count) : host ? ({ vodf: "V", wtmg: "G", nitetent: "T" }[feature.kind] || "♥") : sleepTypes[feature.type]?.icon || "?",
       title: cluster ? t("{0} places · zoom in", feature.count.toLocaleString(NookI18n.locale)) : place.name,
@@ -2168,10 +2182,11 @@ document.querySelector("#toggle-filters").addEventListener("click", () => {
 document.querySelector("#close-filters").addEventListener("click", () => setFiltersOpen(false));
 document.querySelector("#reset-filters").addEventListener("click", resetFilters);
 document.querySelector("#map-data-action").addEventListener("click", () => mapDataError ? retryMapData() : setFiltersOpen(true));
-// The sheet itself takes focus on open; keep Tab and Shift+Tab cycling inside it.
+// The sheet itself takes focus on open; keep Tab and Shift+Tab cycling inside the modal sheet.
 document.querySelector("#map-sidebar").addEventListener("keydown", (event) => {
   if (event.key !== "Tab") return;
   const sidebar = event.currentTarget;
+  if (!sidebar.matches(":modal")) return;
   const items = [...sidebar.querySelectorAll("button, a[href], input")]
     .filter((element) => !element.disabled && !element.closest("[hidden]") && !element.classList.contains("visually-hidden") && element.getClientRects().length);
   if (!items.length) return;
@@ -2205,7 +2220,16 @@ map.on("moveend", () => {
 });
 document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") return;
-  if (document.querySelector("#map-sidebar").open) return;
+  const sidebar = document.querySelector("#map-sidebar");
+  if (sidebar.open) {
+    // A modal sheet closes through its cancel event; the docked panel closes here.
+    if (!sidebar.matches(":modal")) {
+      const returnFocus = sidebar.contains(document.activeElement);
+      setFiltersOpen(false);
+      if (returnFocus) document.querySelector("#toggle-filters").focus();
+    }
+    return;
+  }
   if (candidatePanelOpen) closeCandidatePanel();
   else renderEmptyPanel();
 });

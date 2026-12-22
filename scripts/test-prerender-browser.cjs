@@ -7,6 +7,8 @@ const path = require("node:path");
 const { chromium } = require("playwright");
 
 const dist = path.join(__dirname, "..", "dist");
+// Every country with checked rules gets an English and a Dutch guide.
+const countryCount = (() => { const sandbox = { window: {} }; new Function("window", fs.readFileSync(path.join(__dirname, "..", "country-rules.js"), "utf8"))(sandbox.window); return Object.keys(sandbox.window.NOOK_COUNTRY_RULES.countries).length; })();
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".ico": "image/x-icon", ".webmanifest": "application/manifest+json", ".xml": "application/xml", ".txt": "text/plain", ".gz": "application/gzip", ".bin": "application/octet-stream" };
 
 const hits = []; // every request the server sees, including those of the map's Web Worker
@@ -86,7 +88,7 @@ function signature(doc, translate) {
     // 3. Every page in the sitemap loads without missing same-origin files or script errors.
     const sitemap = fs.readFileSync(path.join(dist, "sitemap.xml"), "utf8");
     const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new URL(url).pathname);
-    assert.equal(urls.length, 3 * 2 + 35 * 2);
+    assert.equal(urls.length, 3 * 2 + countryCount * 2);
     for (const pathname of urls) {
       const missing = []; const errors = [];
       const onResponse = (response) => { if (response.url().startsWith(base) && response.status() >= 400) missing.push(`${response.status()} ${response.url()}`); };
@@ -145,7 +147,7 @@ function signature(doc, translate) {
     assert.equal(guide.country, "Norway");
     assert.equal(guide.staticCard, guide.liveCard, "the built country card must equal what rules.js renders");
     assert.equal(guide.staticGuides, guide.liveGuides, "the built region guides must equal what rules.js renders");
-    assert.ok(guide.places >= 3 && guide.others === 34 && guide.title.includes("Norway"));
+    assert.ok(guide.places >= 3 && guide.others === countryCount - 1 && guide.title.includes("Norway"));
     assert.equal(guide.search, "", "rules.js must not add ?country= on a country guide: " + JSON.stringify({ country: guide.country, h1: guide.h1, url: page.url() }));
     await Promise.all([page.waitForURL(`${base}/nl/wildkamperen/noorwegen`), page.selectOption("#language-select", "nl")]);
     await page.waitForFunction(() => window.NookI18n?.code === "nl");
